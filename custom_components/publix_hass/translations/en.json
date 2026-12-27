@@ -31,5 +31,10 @@
     "error": {
       "empty_watch_list": "Add at least one product to watch"
     }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "sale_started": "{product} goes on sale"
+    }
   }
 }

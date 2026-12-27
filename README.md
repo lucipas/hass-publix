@@ -12,7 +12,11 @@ event you can automate on.
 - `binary_sensor.publix_<keyword>_on_sale` per watched product, with
   matched deals in attributes
 - Event **`publix_hass_sale_started`** fires once when a watched product
-  newly appears on sale (not every poll):
+  newly appears on sale (not every poll), with `product` in the payload.
+  In the automation editor, the Publix Sale Watch device offers a
+  separate **"<product> goes on sale"** device trigger per watched item,
+  so chicken tendies and ground beef get their own automations.
+  Or trigger on the event directly and filter:
 
 ```yaml
 automation:
