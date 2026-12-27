@@ -37,7 +37,7 @@ which is exactly what this needs. Options, in order of preference:
 1. **Direct publix.com search** — the search page is server-side
    rendered with product JSON embedded (`title`/`onSale`/`priceLine`),
    store selected via a `Store` cookie. Verified live 2026-12-27 from
-   a home IP (store 569, "tacos": 48 products, 2 on sale with prices).
+   a home IP (a real store, "tacos": 48 products, 2 on sale with prices).
    Akamai blocks datacenter IPs, so HA must run at home. One request
    per watched keyword.
 2. **Paid scraper APIs** (Scavio, API.SH, Apify actors) — ~$1/1000
@@ -51,5 +51,5 @@ swapped without touching entities/events.
 
 - Config flow, coordinator, binary sensors, event diffing: written
 - Keyword matching + new-sale detection: tested standalone
-- Live fetch verified against store 569 search results; full
+- Live fetch verified against a real store search results; full
   integration install in HA not yet done

@@ -4,7 +4,7 @@ Publix has no public API, but the search page is server-side rendered
 with product JSON embedded (title/onSale/priceLine/...), and the store
 is selected with a ``Store`` cookie. Verified live 2026-12-27 from a
 home IP: GET publix.com/search?searchTerm=tacos with a Store cookie
-for store 569 returned 48 products, 2 on sale with prices.
+for a real store returned 48 products, 2 on sale with prices.
 
 Caveats:
 - Akamai bot protection blocks datacenter IPs (Access Denied from a

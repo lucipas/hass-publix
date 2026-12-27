@@ -71,4 +71,4 @@ def test_parse_search_page():
     assert len(deals) == 1
     assert deals[0].title.startswith("Mission")
     assert deals[0].price == 9.49
-    assert store_cookie("569").startswith("Store=")
+    assert store_cookie("123").startswith("Store=")
