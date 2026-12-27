@@ -1,0 +1,1 @@
+{"codeowners":["@lucipas"],"config_flow":true,"documentation":"https://github.com/lucipas/hass-publix","domain":"publix_hass","iot_class":"cloud_polling","name":"Publix Sale Watch","requirements":[],"version":"0.1.0"}
