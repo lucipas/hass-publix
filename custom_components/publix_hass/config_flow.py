@@ -14,6 +14,10 @@ from .const import CONF_API_KEY, CONF_STORE_NUMBER, CONF_WATCH_LIST, DOMAIN
 class PublixConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
+    @staticmethod
+    def async_get_options_flow(entry):
+        return PublixOptionsFlow(entry)
+
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:
@@ -46,3 +50,32 @@ class PublixConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             }
         )
         return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
+
+
+class PublixOptionsFlow(config_entries.OptionsFlow):
+    """Edit the watch list after setup."""
+
+    def __init__(self, entry) -> None:
+        self._entry = entry
+
+    async def async_step_init(self, user_input=None):
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            watch_list = [
+                line.strip()
+                for line in user_input[CONF_WATCH_LIST].splitlines()
+                if line.strip()
+            ]
+            if not watch_list:
+                errors[CONF_WATCH_LIST] = "empty_watch_list"
+            else:
+                return self.async_create_entry(
+                    title="", data={CONF_WATCH_LIST: watch_list}
+                )
+        current = self._entry.options.get(
+            CONF_WATCH_LIST, self._entry.data[CONF_WATCH_LIST]
+        )
+        schema = vol.Schema(
+            {vol.Required(CONF_WATCH_LIST, default="\n".join(current)): str}
+        )
+        return self.async_show_form(step_id="init", data_schema=schema, errors=errors)

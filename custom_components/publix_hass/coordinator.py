@@ -40,7 +40,9 @@ class PublixCoordinator(DataUpdateCoordinator[list[WatchResult]]):
             if api_key
             else PublixSearchClient(session, store)
         )
-        self._watch_list: list[str] = entry.data[CONF_WATCH_LIST]
+        self._watch_list: list[str] = entry.options.get(
+            CONF_WATCH_LIST, entry.data[CONF_WATCH_LIST]
+        )
         self._previous: list[WatchResult] = []
 
     async def _async_update_data(self) -> list[WatchResult]:

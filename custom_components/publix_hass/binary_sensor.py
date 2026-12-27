@@ -43,6 +43,7 @@ class PublixWatchSensor(CoordinatorEntity[PublixCoordinator], BinarySensorEntity
             identifiers={(DOMAIN, entry.entry_id)},
             name="Publix Sale Watch",
             manufacturer="Publix",
+            entry_type="service",
         )
 
     @property
