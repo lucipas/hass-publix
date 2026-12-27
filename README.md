@@ -5,7 +5,7 @@ event you can automate on.
 
 ## How it works
 
-- Config: store number + a watch list (keywords, one per line, e.g.
+- Config: store number + a watch list (keywords, comma separated, e.g.
   `chicken tender sub`, `ben & jerry`)
 - Polls the store's savings (weekly ad + Extra Savings + BOGO) on an
   interval (default 6 h; ads flip Wed/Thu depending on store)

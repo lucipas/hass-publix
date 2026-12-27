@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 import voluptuous as vol
@@ -9,6 +10,11 @@ from homeassistant import config_entries
 from homeassistant.data_entry_flow import FlowResult
 
 from .const import CONF_API_KEY, CONF_STORE_NUMBER, CONF_WATCH_LIST, DOMAIN
+
+
+def parse_watch_list(raw: str) -> list[str]:
+    """Comma/semicolon/newline separated; HA dialogs eat Shift+Enter."""
+    return [item.strip() for item in re.split(r"[,;\n]+", raw) if item.strip()]
 
 
 class PublixConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -23,11 +29,7 @@ class PublixConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     ) -> FlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
-            watch_list = [
-                line.strip()
-                for line in user_input[CONF_WATCH_LIST].splitlines()
-                if line.strip()
-            ]
+            watch_list = parse_watch_list(user_input[CONF_WATCH_LIST])
             if not watch_list:
                 errors[CONF_WATCH_LIST] = "empty_watch_list"
             else:
@@ -61,11 +63,7 @@ class PublixOptionsFlow(config_entries.OptionsFlow):
     async def async_step_init(self, user_input=None):
         errors: dict[str, str] = {}
         if user_input is not None:
-            watch_list = [
-                line.strip()
-                for line in user_input[CONF_WATCH_LIST].splitlines()
-                if line.strip()
-            ]
+            watch_list = parse_watch_list(user_input[CONF_WATCH_LIST])
             if not watch_list:
                 errors[CONF_WATCH_LIST] = "empty_watch_list"
             else:
@@ -76,6 +74,6 @@ class PublixOptionsFlow(config_entries.OptionsFlow):
             CONF_WATCH_LIST, self._entry.data[CONF_WATCH_LIST]
         )
         schema = vol.Schema(
-            {vol.Required(CONF_WATCH_LIST, default="\n".join(current)): str}
+            {vol.Required(CONF_WATCH_LIST, default=", ".join(current)): str}
         )
         return self.async_show_form(step_id="init", data_schema=schema, errors=errors)

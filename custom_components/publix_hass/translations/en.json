@@ -11,7 +11,7 @@
         "data": {
           "api_key": "Scavio API key (optional; blank = direct publix.com)",
           "store_number": "Store number",
-          "watch_list": "Watch list (one product per line)"
+          "watch_list": "Watch list (comma separated)"
         },
         "description": "Watch products at your store; an event fires when one goes on sale.",
         "title": "Publix Sale Watch"
@@ -22,7 +22,7 @@
     "step": {
       "init": {
         "title": "Publix Sale Watch",
-        "description": "One product per line. Saving reloads the integration.",
+        "description": "Comma separated, e.g. chicken tender sub, ben & jerry. Saving reloads the integration.",
         "data": {
           "watch_list": "Watch list"
         }
